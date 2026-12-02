@@ -1,31 +1,31 @@
 # InstallerX Revived AOSP Module
 
-Auto-synced Magisk / KernelSU / APatch module that installs [InstallerX Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) as the system package installer (`com.android.packageinstaller`).
+**简体中文** | [English](README_EN.md)
 
-将 InstallerX Revived 替换为系统安装器的模块，自动跟随上游最新发布版本构建。
+自动同步构建的 Magisk / KernelSU / APatch 模块，将 [InstallerX Revived](https://github.com/wxxsfxyzm/InstallerX-Revived) 安装为系统默认安装包安装程序（`com.android.packageinstaller`）。
 
-## How it works
+## 工作方式
 
-- Every 2 hours a GitHub Actions job checks the newest upstream release (stable or preview, whichever is newer).
-- If it has not been built yet, the job builds it from source with `-PAPP_ID=com.android.packageinstaller`, signs it with this repo's own fixed key, and packs it in the same layout as the official AOSP module (`system/priv-app/PackageInstaller/PackageInstaller.apk`).
-- `update.json` is updated, so your root manager shows the update and installs it in one tap.
+- GitHub Actions 每 6 小时检查一次上游最新发布版本（正式版或预览版，取较新者）。
+- 若该版本尚未构建，则从上游源码使用 `-PAPP_ID=com.android.packageinstaller` 编译，使用本仓库固定密钥签名，并按官方 AOSP 模块目录结构打包（`system/priv-app/PackageInstaller/PackageInstaller.apk`）。
+- 同步更新 `update.json`，Root 管理器可直接检测到更新并一键刷入升级。
 
-## Install
+## 安装
 
-1. Download the zip from [Releases](../../releases/latest) and flash it in Magisk / KernelSU / APatch.
-2. Reboot.
+1. 从 [Releases](../../releases/latest) 下载最新的 ZIP 包，在 Magisk / KernelSU / APatch 中刷入。
+2. 重启手机。
 
-New releases are announced on the Telegram channel [@ByteJuno](https://t.me/ByteJuno). 新版本发布会推送到 Telegram 频道 [@ByteJuno](https://t.me/ByteJuno)，欢迎关注。
+新版本发布会推送到 Telegram 频道 [@ByteJuno](https://t.me/ByteJuno)，欢迎关注。
 
-The module id is `com.android.packageinstaller`, the same as the official AOSP module, so it updates that module in place.
+模块 ID 为 `com.android.packageinstaller`，与官方 AOSP 模块一致，可直接覆盖更新。
 
-## Notes
+## 注意事项
 
-- The APK is signed with this repo's key, not upstream's. Switching from the official module changes the system installer's signature once; after that it stays stable.
-- APK `versionCode` is `1000000000 + upstream's` (git commit count). It must outrank the vendor installer at the same package name (ColorOS 17 ships 17000001), otherwise PackageManager ignores this copy. Updates never downgrade.
-- Do not install a `com.android.packageinstaller` APK on top manually: a `/data` update with a higher versionCode hides the module's copy.
-- Builds are unmodified upstream source apart from the application id. Report app bugs upstream only if they reproduce with official builds.
+- APK 使用本仓库自有密钥签名，与上游官方签名不同。从官方模块切换过来时，系统安装器签名会变更一次；之后本仓库的后续更新签名保持固定。
+- APK 的 `versionCode` 为 `1000000000 + 上游提交数`（git commit count），以确保高于系统自带安装器的版本号（例如 ColorOS 17 自带 `17000001`），避免被 `PackageManager` 忽略，且后续更新不会降级。
+- 请勿手动覆盖安装其他 `com.android.packageinstaller` APK：`/data` 分区中更高 `versionCode` 的更新会遮蔽本模块替换的系统安装器。
+- 除修改应用 ID 与 `versionCode` 偏移外，构建产物均基于上游未修改源码。如遇到应用本身的问题，请仅在官方构建同样复现时再向上游反馈。
 
-## License
+## 许可证
 
-Module scripts: GPL-3.0, same as upstream.
+模块脚本采用 GPL-3.0 协议，与上游保持一致。
