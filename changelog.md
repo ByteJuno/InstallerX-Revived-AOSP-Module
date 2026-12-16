@@ -1,6 +1,6 @@
-## 26.11.caccb78
+## 26.12.4c51e23
 
-Preview build of upstream [26.11.caccb78](https://github.com/wxxsfxyzm/InstallerX-Revived/releases/tag/26.11.caccb78), APK versionCode 1000001596.
+Preview build of upstream [26.12.4c51e23](https://github.com/wxxsfxyzm/InstallerX-Revived/releases/tag/26.12.4c51e23), APK versionCode 1000001648.
 
 ---
 
@@ -13,10 +13,10 @@ Preview build of upstream [26.11.caccb78](https://github.com/wxxsfxyzm/Installer
 - We appreciate any feedback!
 
 **更新日志（Changelog）:**
-- fix: prevent crash when switching from Miuix to Material 3 (wxxsfxyzm)
-- i18n: Translations update from Hosted Weblate ([#897](https://github.com/wxxsfxyzm/InstallerX-Revived/pull/897)) (Weblate (bot))
-- feat(ui): add OS4 glass styling to Miuix settings (wxxsfxyzm)
-- fix: respect target user in uninstall requests (wxxsfxyzm)
-- fix(deps): update dependency org.jetbrains.kotlinx:kotlinx-serialization-json to v1.13.0 ([#911](https://github.com/wxxsfxyzm/InstallerX-Revived/pull/911)) (renovate[bot])
+- i18n: Translations update from Hosted Weblate ([#959](https://github.com/wxxsfxyzm/InstallerX-Revived/pull/959)) (Weblate (bot))
+- fix(installer): defer dialog backgrounding until biometric authentication completes ([#960](https://github.com/wxxsfxyzm/InstallerX-Revived/pull/960)) (Matt Van Horn)
+- refactor: use explicit backing fields for exposed flows (wxxsfxyzm)
+- refactor: use cheaper Compose state and layout callbacks (wxxsfxyzm)
+- fix: skip the blank first frame when collecting theme state (wxxsfxyzm)
 
-**Full Changelog:** [`26.09...26.11.caccb78`](https://github.com/wxxsfxyzm/InstallerX-Revived/compare/26.09...26.11.caccb78)
+**Full Changelog:** [`26.09...26.12.4c51e23`](https://github.com/wxxsfxyzm/InstallerX-Revived/compare/26.09...26.12.4c51e23)
